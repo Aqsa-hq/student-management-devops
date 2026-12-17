@@ -1,0 +1,7 @@
+StudentHub 3-Tier DevOps Demo
+
+This package is the application source repository to upload to GitHub.
+It includes frontend, Flask backend, MySQL schema, Docker Compose,
+Selenium browser test, Jenkinsfile and setup documentation.
+
+Start with README.md.

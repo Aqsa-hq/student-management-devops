@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14213d">
+  <title>StudentHub | Student Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top" aria-label="StudentHub home">
+        <span class="brand-mark">S</span>
+        <span>Student<span class="brand-light">Hub</span></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <a class="nav-link active" href="#dashboard"><span class="nav-icon">▦</span> Dashboard</a>
+      <a class="nav-link" href="#students"><span class="nav-icon">♙</span> Students</a>
+      <div class="sidebar-bottom">
+        <div class="side-note"><span class="live-dot"></span><span>System workspace<br><strong>Demo environment</strong></span></div>
+        <div class="side-version">DEVOPS SEMESTER PROJECT · 1.0</div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="top">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">STUDENT ADMINISTRATION</div>
+          <h1>Dashboard</h1>
+        </div>
+        <div class="topbar-right"><span class="status-pill"><span class="live-dot"></span> Application online</span><div class="avatar">SA</div></div>
+      </header>
+
+      <section class="welcome-panel" id="dashboard">
+        <div class="welcome-copy">
+          <div class="welcome-kicker">OVERVIEW</div>
+          <h2>Manage your students<br>in one simple place.</h2>
+          <p>Add, update, search and manage student records from your dashboard.</p>
+          <a class="welcome-link" href="#students">Explore student records <span>→</span></a>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="art-circle circle-one"></div><div class="art-circle circle-two"></div>
+          <div class="art-card"><div class="art-card-top"><span></span><span></span><span></span></div><div class="art-avatar">✦</div><div class="art-lines"><i></i><i></i><i></i></div><div class="art-chip">STUDENT PROFILE</div></div>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Student statistics">
+        <article class="stat-card"><div class="stat-top"><span>Total students</span><span class="stat-icon blue">♙</span></div><div class="stat-value" id="total-students">—</div><div class="stat-foot">Records in database</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Courses</span><span class="stat-icon purple">▤</span></div><div class="stat-value" id="total-courses">—</div><div class="stat-foot">Unique course names</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Platform status</span><span class="stat-icon green">✓</span></div><div class="stat-value stat-online">Online</div><div class="stat-foot">Connected to application API</div></article>
+      </section>
+
+      <section class="content-card" id="students">
+        <div class="section-heading">
+          <div><div class="eyebrow">RECORD MANAGEMENT</div><h2>Student records</h2><p class="section-subtitle">Keep student information organised and up to date.</p></div>
+          <span class="record-count" id="record-count">0 records</span>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search by name, email or course..." aria-label="Search students"></label>
+          <button class="button button-primary" id="add-student-top" type="button"><span>＋</span> Add student</button>
+        </div>
+
+        <div class="form-panel" id="form-panel" hidden>
+          <div class="form-heading"><div><h3 id="form-title">Add a student</h3><p>Enter the student's details below.</p></div><button class="icon-button" id="close-form" type="button" aria-label="Close form">×</button></div>
+          <form id="student-form">
+            <input type="hidden" id="student-id">
+            <div class="form-grid">
+              <label>Full name<input id="student-name" name="name" type="text" maxlength="100" placeholder="e.g. Ayesha Khan" required></label>
+              <label>Email address<input id="student-email" name="email" type="email" maxlength="150" placeholder="e.g. ayesha@example.com" required></label>
+              <label class="course-field">Course / Department<input id="student-course" name="course" type="text" maxlength="100" placeholder="e.g. Computer Science" required></label>
+            </div>
+            <div class="form-actions"><button class="button button-quiet" id="cancel-form" type="button">Cancel</button><button class="button button-primary" id="save-student" type="submit">Save student</button></div>
+          </form>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>STUDENT</th><th>EMAIL ADDRESS</th><th>COURSE</th><th class="actions-heading">ACTIONS</th></tr></thead>
+            <tbody id="student-table-body"><tr><td colspan="4" class="loading-cell">Loading student records...</td></tr></tbody>
+          </table>
+        </div>
+        <div class="table-footer"><span id="table-summary">Showing student records</span><span class="data-source"><span class="live-dot"></span> Live database</span></div>
+      </section>
+      <footer class="footer"><span>© 2026 StudentHub · DevOps Semester Project</span><span>Frontend · API · MySQL</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

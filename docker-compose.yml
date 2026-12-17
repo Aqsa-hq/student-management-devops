@@ -1,0 +1,86 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: student-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: studentdb
+      MYSQL_USER: studentuser
+      MYSQL_PASSWORD: ${DB_PASSWORD:-student_db_password_change_me}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-student_root_password_change_me}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    networks:
+      - student-network
+
+  backend:
+    build:
+      context: ./backend
+    container_name: student-backend
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: studentdb
+      DB_USER: studentuser
+      DB_PASSWORD: ${DB_PASSWORD:-student_db_password_change_me}
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks:
+      - student-network
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: student-frontend
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8088}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - student-network
+
+  selenium:
+    image: selenium/standalone-chrome:latest
+    container_name: student-selenium
+    restart: unless-stopped
+    shm_size: 2gb
+    ports:
+      - "127.0.0.1:${SELENIUM_PORT:-4444}:4444"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    profiles:
+      - testing
+    depends_on:
+      frontend:
+        condition: service_healthy
+
+networks:
+  student-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
