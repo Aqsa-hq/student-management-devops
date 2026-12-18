@@ -213,3 +213,4 @@ docker compose down -v
 - MySQL is not published on a public host port.
 - Restrict EC2 inbound access to your own IP where possible. Do not expose Jenkins or Selenium publicly without appropriate access controls.
 - This is an academic demo, not a production-ready system.
+- Automated CI/CD pipeline integrated with Jenkins.
